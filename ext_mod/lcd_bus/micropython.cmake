@@ -31,6 +31,32 @@ if(ESP_PLATFORM)
         list(APPEND LCD_INCLUDES ${ESP_LCD_INCLUDES})
     endif()
 
+elseif(PICO_SDK)
+
+    message("Configuring for PICO SDK")
+
+    # Generate PIO header
+    pico_generate_pio_header(usermod_lcd_bus ${CMAKE_CURRENT_LIST_DIR}/rp2_src/pio_i80.pio)
+
+
+    set(LCD_INCLUDES
+        ${CMAKE_CURRENT_LIST_DIR}
+        ${CMAKE_CURRENT_LIST_DIR}/common_include
+        ${CMAKE_CURRENT_LIST_DIR}/rp2_include
+
+    )
+
+    set(LCD_SOURCES
+        ${CMAKE_CURRENT_LIST_DIR}/lcd_types.c
+        ${CMAKE_CURRENT_LIST_DIR}/modlcd_bus.c
+        ${CMAKE_CURRENT_LIST_DIR}/common_src/i2c_bus.c
+        ${CMAKE_CURRENT_LIST_DIR}/common_src/spi_bus.c
+        ${CMAKE_CURRENT_LIST_DIR}/rp2_src/pio_i80.c
+        ${CMAKE_CURRENT_LIST_DIR}/rp2_src/i80_bus.c
+        ${CMAKE_CURRENT_LIST_DIR}/common_src/rgb_bus.c
+    )
+
+
 else()
     set(LCD_INCLUDES
         ${CMAKE_CURRENT_LIST_DIR}

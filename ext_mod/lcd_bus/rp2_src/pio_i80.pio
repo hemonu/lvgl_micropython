@@ -1,0 +1,43 @@
+// Raspberry Pi Pico PIO program to output data to a slave
+// (e.g. display controller) via an 8-32 bit 8080 style data path.
+
+// 2 programs from which the caller has to chose one
+
+// Data set: n consecutive output pins, i80_d0 .. i80_d(n-1)
+// pin configuration defines the real bus width
+// Side set: 1 output pin, i80_wr. Active low or 
+//                                 Active high
+// PIO needs to shift left!
+// data has to be put with correct size into TXFIFO. 
+// use e.g. DMA channel_config_set_transfer_data_size
+// size can be mixed 
+
+// 8-32 bit bus, wr active low
+.program i80_io_low
+.side_set 1 opt ;  The i80_wr output.
+
+// 8-32 bit bus, wr active low
+public start_low:   
+   .wrap_target
+      // Fetch into OSR the next 32 bit value from the TX FIFO. 
+      // This is a blocking operation. Sets wr high.
+      pull side 1  
+      // Write the 8-32 bit word and sets wr low.
+      // depending on the definition of pins out the LSBits show outside
+      out pins, 32 side 0
+   .wrap       
+
+
+// 8-32 bit bus, WR active high
+.program i80_io_high
+.side_set 1 opt ;  The i80_wr output.
+
+public start_high:   
+   .wrap_target
+      // Fetch into OSR the next 32 bit value from the TX FIFO. 
+      // This is a blocking operation. Sets wr low.
+      pull side 0  
+      // Write the 8-32 bit word  and sets WR high. 
+      // depending on the definition of pins out the LSBits show outside.
+      out pins, 32 side 1
+   .wrap       

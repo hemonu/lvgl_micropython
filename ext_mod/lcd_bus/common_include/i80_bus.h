@@ -73,6 +73,7 @@
         } lcd_i80_bus_config_t;
 
         struct _mp_lcd_i80_bus_obj_t {
+            /*
             mp_obj_base_t base;
 
             mp_obj_t callback;
@@ -84,6 +85,9 @@
             bool rgb565_byte_swap;
 
             lcd_panel_io_t panel_io_handle;
+            */
+
+            mp_lcd_bus_obj_t lcd_bus;
 
             lcd_panel_io_i80_config_t panel_io_config;
             lcd_i80_bus_config_t bus_config;

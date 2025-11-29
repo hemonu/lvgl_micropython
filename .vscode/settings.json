@@ -4,7 +4,12 @@
         "spi.h": "c",
         "dreq.h": "c",
         "modmachine.h": "c",
-        "mphalport.h": "c"
+        "mphalport.h": "c",
+        "mphal.h": "c",
+        "spi_bus.h": "c",
+        "i80_bus.h": "c",
+        "pio.h": "c"
     },
-    "idf.pythonInstallPath": "/usr/bin/python"
+    "idf.pythonInstallPath": "/usr/bin/python",
+    "cmake.sourceDirectory": "/home/hermoers/projects/rp2/lvgl_micropython/lib/SDL"
 }

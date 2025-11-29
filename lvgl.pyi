@@ -1,56 +1,56 @@
 from typing import Union, ClassVar, Callable, List, Any, TypedDict, Optional
 
 
-border_side_t = int
-span_overflow_t = int
-fs_res_t = int
-style_state_cmp_t = int
-part_t = int
-text_flag_t = int
 encoding_code128_t = int
-state_t = int
-palette_t = int
-flex_flow_t = int
-flags_t = int
-display_render_mode_t = int
-align_t = int
-font_glyph_format_t = int
-color_format_t = int
-base_dir_t = int
-ctrl_t = int
-orientation_t = int
-mode_t = int
-font_kerning_t = int
-blend_mode_t = int
-flag_t = int
-grad_dir_t = int
-type_t = int
-grid_align_t = int
-text_decor_t = int
-screen_load_anim_t = int
-scrollbar_mode_t = int
-indev_state_t = int
-result_t = int
-group_refocus_policy_t = int
-indev_type_t = int
-gridnav_ctrl_t = int
-str_symbol_t = int
-display_rotation_t = int
 opa_t = int
-style_res_t = int
-cover_res_t = int
+display_rotation_t = int
 text_align_t = int
-scroll_snap_t = int
-rb_color_t = int
-grad_extend_t = int
-flex_align_t = int
-fs_mode_t = int
-indev_gesture_t = int
-span_mode_t = int
+grid_align_t = int
+indev_state_t = int
+text_flag_t = int
+text_decor_t = int
+span_overflow_t = int
+flags_t = int
+mode_t = int
 dir_t = int
-long_mode_t = int
+display_render_mode_t = int
+fs_res_t = int
+scroll_snap_t = int
+result_t = int
 draw_task_type_t = int
+font_kerning_t = int
+style_res_t = int
+long_mode_t = int
+grad_dir_t = int
+indev_gesture_t = int
+rb_color_t = int
+scrollbar_mode_t = int
+fs_mode_t = int
 indev_mode_t = int
+flex_align_t = int
+blend_mode_t = int
+style_state_cmp_t = int
+grad_extend_t = int
+group_refocus_policy_t = int
+color_format_t = int
+gridnav_ctrl_t = int
+align_t = int
+cover_res_t = int
+indev_type_t = int
+span_mode_t = int
+state_t = int
+str_symbol_t = int
+font_glyph_format_t = int
+screen_load_anim_t = int
+base_dir_t = int
+flag_t = int
+palette_t = int
+orientation_t = int
+type_t = int
+flex_flow_t = int
+part_t = int
+border_side_t = int
+ctrl_t = int
 style_prop_t = int
 grad_color_t = int
 event_code_t = int
@@ -7780,6 +7780,42 @@ class subject_t(object):
         """
         ...
     
+    def init_float(self, value: float, /) -> None:
+        """
+        No Docstrings Yet
+        """
+        ...
+    
+    def set_float(self, value: float, /) -> None:
+        """
+        No Docstrings Yet
+        """
+        ...
+    
+    def get_float(self, /) -> float:
+        """
+        No Docstrings Yet
+        """
+        ...
+    
+    def get_previous_float(self, /) -> float:
+        """
+        No Docstrings Yet
+        """
+        ...
+    
+    def set_min_value_float(self, value: float, /) -> None:
+        """
+        No Docstrings Yet
+        """
+        ...
+    
+    def set_max_value_float(self, value: float, /) -> None:
+        """
+        No Docstrings Yet
+        """
+        ...
+    
     def init_string(self, buf: str, prev_buf: str, size: int, value: str, /) -> None:
         """
         No Docstrings Yet
@@ -8181,6 +8217,7 @@ class _subject_value_t_type(TypedDict, total=False):
     num: int = ...
     pointer: Any = ...
     color: "color_t" = ...
+    float_v: float = ...
 
 
 
@@ -8233,6 +8270,20 @@ class subject_value_t(object):
 
     @color.setter
     def color(self, value: "color_t") -> None:
+        """
+        No Docstrings Yet
+        """
+        ...
+
+    @property
+    def float_v(self) -> float:
+       """
+       No Docstrings Yet
+       """ 
+       ...
+
+    @float_v.setter
+    def float_v(self, value: float) -> None:
         """
         No Docstrings Yet
         """
@@ -14136,6 +14187,12 @@ class obj(object):
         """
         ...
     
+    def add_subject_set_float_event(self, subject: "subject_t", trigger: "event_code_t", value: float, /) -> None:
+        """
+        No Docstrings Yet
+        """
+        ...
+    
     def add_subject_set_string_event(self, subject: "subject_t", trigger: "event_code_t", value: str, /) -> None:
         """
         No Docstrings Yet
@@ -19761,6 +19818,48 @@ def snapshot_free(dsc: "image", /) -> None:
 
 
 def snapshot_take_to_buf(obj: "obj", cf: "color_format_t", dsc: "image", buf: Any, buf_size: int, /) -> "result_t":
+    """
+    No Docstrings Yet
+    """
+    ...
+
+
+def sysmon_create(disp: "display_t", /) -> "obj":
+    """
+    No Docstrings Yet
+    """
+    ...
+
+
+def sysmon_show_performance(disp: "display_t", /) -> None:
+    """
+    No Docstrings Yet
+    """
+    ...
+
+
+def sysmon_hide_performance(disp: "display_t", /) -> None:
+    """
+    No Docstrings Yet
+    """
+    ...
+
+
+def sysmon_performance_dump(disp: "display_t", /) -> None:
+    """
+    No Docstrings Yet
+    """
+    ...
+
+
+def sysmon_performance_resume(disp: "display_t", /) -> None:
+    """
+    No Docstrings Yet
+    """
+    ...
+
+
+def sysmon_performance_pause(disp: "display_t", /) -> None:
     """
     No Docstrings Yet
     """
